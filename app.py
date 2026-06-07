@@ -12,6 +12,8 @@ from langchain_community.vectorstores import InMemoryVectorStore
 from langgraph.checkpoint.memory import InMemorySaver
 from langchain.agents import create_agent
 from langchain.tools import tool
+from langchain_huggingface import HuggingFaceEmbeddings
+
 
 os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
 
@@ -44,7 +46,7 @@ def init_agent(file_name, file_bytes):
     splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
     docs = splitter.split_documents(documents=docs)
 
-    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
     vector_db = InMemoryVectorStore.from_documents(documents=docs, embedding=embeddings)
 
     llm = ChatGroq(model="openai/gpt-oss-20b")
